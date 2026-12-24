@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار: تدريب وفرص عمل للشباب</title>
+<meta name="claude:search" content="نموذج منصة عربية للتدريب وفرص العمل للشباب ببيانات تجريبية. يمكن البحث عن فرصة والتقديم عليها، ومعرفة المسار المناسب، وكتابة سيرة ذاتية. تصميم كحلي وأصفر بخط محطات.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#132f45;--mute:#4f6475;--line:#cdd8df;--go:#0d6e66;--on:#fff;--sun:#f2b705;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1c28;--card:#162a3a;--ink:#eaf2f7;--mute:#a9bccb;--line:#2e4a5f;--go:#4cc3b5;--on:#06201d}}
+:root[data-theme=dark]{--bg:#0e1c28;--card:#162a3a;--ink:#eaf2f7;--mute:#a9bccb;--line:#2e4a5f;--go:#4cc3b5;--on:#06201d}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.4}h1{font-size:clamp(1.7rem,5vw,2.7rem)}
+header,main,footer{max-width:960px;margin:auto;padding:14px 18px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px}a{color:var(--go)}nav a[aria-current]{color:var(--ink);border-bottom:4px solid var(--sun)}
+.logo{font:800 1.6rem Alexandria;color:var(--ink);text-decoration:none}
+.row{border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.row h3{margin:0}p{max-width:65ch}small{color:var(--mute)}
+.btn{background:var(--go);color:var(--on);border:0;border-radius:6px;padding:9px 18px;font:600 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+input,select,textarea{width:100%;max-width:460px;display:block;margin:4px 0 12px;padding:9px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.path{list-style:none;padding:0;margin:28px 0;border-right:8px solid var(--sun)}.path li{position:relative;padding:0 26px 20px 0}
+.path li:before{content:"";position:absolute;right:-16px;top:5px;width:14px;height:14px;border:5px solid var(--ink);background:var(--card);border-radius:50%}
+#cv{background:var(--card);padding:18px;white-space:pre-wrap;border-top:8px solid var(--sun)}
+</style></head><body>
+<header><a class="logo" href="#home">مسار</a><nav id="nav" aria-label="الصفحات"></nav></header>
+<main id="app" aria-live="polite"></main>
+<footer><small>نموذج أولي: الجهات والفرص المعروضة تجريبية وليست حقيقية.</small></footer>
+<script>
+const J=[['مطوّر واجهات متدرّب','شركة تجريبية للبرمجيات','عن بُعد','تقنية','HTML و CSS وأساسيات JavaScript'],['مصمم محتوى','استوديو تجريبي','القاهرة','تصميم','أساسيات التصميم وكتابة المحتوى'],['مساعد تسويق رقمي','متجر تجريبي','الإسكندرية','تسويق','إدارة صفحات التواصل'],['محلل بيانات مبتدئ','مؤسسة تجريبية','عن بُعد','تقنية','Excel ومبادئ الإحصاء']];
+const C=[['أساسيات الويب','تقنية','6 أسابيع','صفحات HTML, تنسيق CSS, تفاعل JavaScript, نشر الموقع'],['تصميم تجربة المستخدم','تصميم','4 أسابيع','بحث المستخدم, رسم الشاشات, النموذج الأولي, اختبار الاستخدام'],['التسويق الرقمي','تسويق','4 أسابيع','الجمهور, المحتوى, الإعلانات, قياس النتائج']];
+const P={home:'الرئيسية',jobs:'الفرص',courses:'التدريبات',quiz:'اعرف مسارك',cv:'السيرة الذاتية',mine:'طلباتي',company:'للشركات',safe:'الخصوصية والأمان',about:'عن مسار',contact:'تواصل معنا'};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let mem={};const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??mem[k]??d}catch{return mem[k]??d}},set=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const jobRow=(j,i)=>`<div class="row"><div><h3>${j[0]}</h3><small>${j[1]}، ${j[2]}</small></div><a class="btn" href="#job-${i}">عرض التفاصيل</a></div>`;
+const V={
+home:()=>`<h1>من أول مهارة لحد أول وظيفة</h1><p>اعرف المجال المناسب لك، اتدرّب عليه، وجهّز سيرتك وقدّم من مكان واحد.</p><a class="btn" href="#quiz">اعرف مسارك</a><ol class="path">${[['quiz','اعرف مسارك','سؤالان يرشحان لك مجالًا'],['courses','اتدرّب','برامج قصيرة بخطوات واضحة'],['cv','جهّز سيرتك','اكتب بياناتك وشاهدها مرتبة'],['jobs','قدّم على فرصة','تابع طلباتك في صفحة واحدة']].map(s=>`<li><h3><a href="#${s[0]}">${s[1]}</a></h3>${s[2]}</li>`).join('')}</ol>`,
+jobs:()=>`<h1>الفرص المتاحة</h1><label>ابحث بالاسم أو المجال أو المكان<input id="q"></label><div id="list">${J.map(jobRow).join('')}</div>`,
+job:i=>{const j=J[i];return j?`<h1>${j[0]}</h1><p>${j[1]}، ${j[2]}، مجال ${j[3]}</p><h2>المطلوب</h2><p>${j[4]}</p><button class="btn" data-apply="${i}">${get('apps').includes(+i)?'تم التقديم':'قدّم على الفرصة'}</button> <a href="#jobs">كل الفرص</a>`:V.jobs()},
+courses:()=>`<h1>التدريبات</h1>${C.map((c,i)=>`<div class="row"><div><h3>${c[0]}</h3><small>${c[1]}، ${c[2]}</small></div><a class="btn" href="#course-${i}">عرض المنهج</a></div>`).join('')}`,
+course:i=>{const c=C[i];if(!c)return V.courses();const d=get('done');return`<h1>${c[0]}</h1><p>علّم على كل خطوة بعد إتمامها.</p>${c[3].split(', ').map((s,k)=>`<p><label><input type="checkbox" style="display:inline;width:auto" data-step="${i}.${k}" ${d.includes(i+'.'+k)?'checked':''}> ${s}</label></p>`).join('')}<a href="#courses">كل التدريبات</a>`},
+quiz:()=>`<h1>اعرف مسارك</h1><label>تستمتع أكثر بإيه؟<select id="a"><option value="تقنية">حل المشكلات</option><option value="تصميم">الرسم وترتيب الأشكال</option><option value="تسويق">إقناع الناس</option></select></label><label>تحب تشتغل على إيه؟<select id="b"><option value="تقنية">أرقام وكود</option><option value="تصميم">ألوان وشاشات</option><option value="تسويق">كلام وجمهور</option></select></label><button class="btn" data-do="quiz">اعرض الترشيح</button><p id="out"></p>`,
+cv:()=>{const v=get('cv',{});return`<h1>السيرة الذاتية</h1>${[['n','الاسم'],['e','البريد الإلكتروني'],['s','المهارات'],['x','التعليم والخبرة']].map(f=>`<label>${f[1]}<textarea rows="2" data-cv="${f[0]}" data-t="${f[1]}">${esc(v[f[0]]||'')}</textarea></label>`).join('')}<h2>المعاينة</h2><div id="cv"></div>`},
+mine:()=>{const a=get('apps');return`<h1>طلباتي</h1>${a.length?a.map(i=>`<div class="row"><h3>${J[i][0]}</h3><button class="btn" data-cancel="${i}">إلغاء الطلب</button></div>`).join(''):'<p>لم تقدّم على أي فرصة بعد. <a href="#jobs">تصفح الفرص</a></p>'}`},
+company:()=>`<h1>للشركات</h1><p>أضف فرصة لتظهر في قائمة الفرص (في هذا النموذج تظهر لك فقط وتختفي عند إعادة التحميل).</p><form id="post"><label>عنوان الفرصة<input name="t" required></label><label>اسم الجهة<input name="c" required></label><label>المكان<input name="p" required></label><label>المجال<select name="f"><option>تقنية</option><option>تصميم</option><option>تسويق</option></select></label><label>المطلوب<textarea name="r" required></textarea></label><button class="btn">أضف الفرصة</button></form>`,
+safe:()=>`<h1>الخصوصية والأمان</h1><p>في النموذج الحالي تُحفظ سيرتك وطلباتك في متصفحك فقط ولا تُرسل لأي خادم.</p><h2>المخطط للنسخة الكاملة</h2><ul><li>تسجيل دخول بتحقق من خطوتين</li><li>مراجعة الجهات قبل نشر فرصها</li><li>تشفير البيانات أثناء النقل والتخزين</li></ul><button class="btn" data-do="wipe">امسح بياناتي</button>`,
+about:()=>`<h1>عن مسار</h1><h2>المشكلة</h2><p>كثير من الشباب لا يعرفون من أين يبدأون، والتدريب والفرص متفرقة في أماكن عديدة.</p><h2>الحل</h2><p>مسار واحد يربط الاختيار بالتدريب ثم التقديم.</p><h2>التوسع المستقبلي</h2><p>قاعدة بيانات حقيقية، وحسابات للشركات، وترشيح بالذكاء الاصطناعي.</p>`,
+contact:()=>`<h1>تواصل معنا</h1><form id="msg"><label>الاسم<input required></label><label>رسالتك<textarea required></textarea></label><button class="btn">جرّب الإرسال</button></form><p id="out"></p>`};
+function preview(){const el=$('#cv');if(el)el.textContent=[...document.querySelectorAll('[data-cv]')].map(t=>t.dataset.t+':\n'+t.value).join('\n\n')}
+function show(){let[p,i]=location.hash.slice(1).split('-');if(!V[p])p='home';$('#app').innerHTML=V[p](i);$('#nav').innerHTML=Object.entries(P).map(([k,t])=>`<a href="#${k}" ${k==p?'aria-current="page"':''}>${t}</a>`).join('');preview();scrollTo(0,0)}
+addEventListener('hashchange',show);
+addEventListener('input',e=>{const t=e.target;if(t.id=='q')$('#list').innerHTML=J.map((j,i)=>j.join(' ').includes(t.value.trim())?jobRow(j,i):'').join('')||'<p>لا توجد نتائج. جرّب كلمة أخرى.</p>';if(t.dataset.cv){const v=get('cv',{});v[t.dataset.cv]=t.value;set('cv',v);preview()}});
+addEventListener('change',e=>{const s=e.target.dataset.step;if(s){const d=get('done').filter(x=>x!=s);if(e.target.checked)d.push(s);set('done',d)}});
+addEventListener('click',e=>{const d=e.target.dataset;if(d.apply){const a=get('apps');if(!a.includes(+d.apply))set('apps',[...a,+d.apply]);e.target.textContent='تم التقديم'}
+if(d.cancel){set('apps',get('apps').filter(x=>x!=d.cancel));show()}
+if(d.do=='quiz'){const a=$('#a').value,b=$('#b').value;$('#out').textContent=a==b?'المجال المرشح لك: '+a:'أنت بين مجالين: '+a+' و'+b+'. جرّب أول خطوة في كل منهما.'}
+if(d.do=='wipe'){mem={};try{['apps','cv','done'].forEach(k=>localStorage.removeItem(k))}catch{}e.target.textContent='تم مسح بياناتك'}});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id=='post'){const d=new FormData(f);J.push(['t','c','p','f','r'].map(k=>esc(d.get(k))));location.hash='jobs'}else $('#out').textContent='هذا نموذج: لم تُرسل الرسالة لأي جهة.'});
+show();
+</script></body></html>
